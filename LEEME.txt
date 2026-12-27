@@ -1,0 +1,47 @@
+BIBLIOTECA MINISTERIAL 1.0 — Felix Apps
+=======================================
+Aplicación web instalable (PWA), autónoma, en español.
+La biblioteca de documentos se conserva en IndexedDB del navegador; no contiene
+Biblias ni libros comerciales preinstalados. Importa tus propios recursos.
+
+INSTALACIÓN EN GITHUB PAGES
+1. Extrae este ZIP. Crea un repositorio nuevo, por ejemplo biblioteca-ministerial. Si ya instaló la versión anterior, conserve el repositorio y la URL para no perder sus documentos locales.
+2. Sube el contenido (index.html, app.js, extract.js, search.js, style.css,
+   manifest.webmanifest, sw.js, iconos y la carpeta vendor completa).
+   Importante: index.html debe estar en la raíz. Conserva las subcarpetas vendor.
+3. Settings > Pages > Build and deployment > Deploy from a branch.
+   Selecciona main / root y guarda. Espera a que aparezca la URL.
+4. Abre la URL con Chrome/Edge. En el menú del navegador, instala la aplicación.
+   En iPhone/iPad usa Safari > Compartir > Añadir a pantalla de inicio.
+5. Importa tus recursos. No subas documentos privados a GitHub, solo el código.
+   Para uso local con servidor: python -m http.server 8000 (en la carpeta extraída).
+   No abrir index.html directamente con file://; usa HTTP/HTTPS.
+   
+USO
+- Importar varios archivos en una categoría; luego editar título, autor, referencias,
+  etiquetas y notas para facilitar la búsqueda. Categorías: Biblias, temas de estudio,
+  estudios bíblicos, bosquejos, sermones, devocionales, reflexiones, oración, comentarios,
+  diccionarios y otros.
+- Busca palabras o referencias como Juan 3:16 o Jn 3:16. Se reconocen referencias
+  explícitas y rangos de versículos que estén presentes en el texto o ficha.
+- Abrir permite leer PDF por página y consultar el texto extraído; los documentos
+  de Office/EPUB se muestran como texto por sección, no con su diseño exacto.
+- Imágenes se ven directamente; otros archivos se conservan para descargar.
+- Guarda favoritos, crea notas vinculadas a la fuente, exporta tus notas a Word y recupera desde papelera.
+- Configuración: temas, tamaño y tipo de letra, respaldo ZIP y restauración.
+- No se requiere cuenta ni servicio externo; no hay IA ni base bíblica incorporada.
+  La búsqueda no responde preguntas ni crea interpretaciones bíblicas automáticamente.
+- PDF escaneados sin capa de texto se pueden visualizar, pero todavía no tienen OCR.
+  DOC/PPT/XLS antiguos, archivos cifrados y formatos no reconocidos se almacenan
+  como originales y se consultan por sus fichas, no por contenido.
+- Respalda con frecuencia. El almacenamiento depende del espacio/cuota del navegador;
+  borrar datos del sitio elimina los documentos locales. Usa respaldos para transferir
+  entre teléfono y PC. No existe sincronización automática entre dispositivos.
+  Un respaldo muy grande puede requerir mucha RAM; usa colecciones razonables.
+- La app funciona sin conexión una vez completada la instalación de sus recursos
+  y la importación de documentos. La primera apertura requiere conexión.
+  
+DEPENDENCIAS LOCALES
+PDF.js 5.6.205 (Apache 2.0); docx 9.6.1 (MIT) y JSZip 3.10.1 (MIT/GPLv3),
+incluida en el paquete docx UMD. Se expone JSZip para extracción y respaldo.
+Licencias en vendor. No se cargan bibliotecas desde CDN.
