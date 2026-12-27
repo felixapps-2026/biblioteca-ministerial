@@ -21,13 +21,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Preparar sitio completo
+      - name: Preparar Biblioteca Ministerial 1.1
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p _site
           unzip -q Biblioteca_Ministerial_1.0.zip -d _site
+          # Descomprimir la revisión de código y validar su integridad.
+          base64 -d actualizacion-1.1.patch.gz.b64 | gzip -d > /tmp/biblioteca-1.1.patch
+          echo 'abb106f7a97b3d6fe41c9bf53c4ac31be716786cc3a5d78c0f74c07d3b37a979  /tmp/biblioteca-1.1.patch' | sha256sum -c -
+          patch --batch --forward -d _site -p1 < /tmp/biblioteca-1.1.patch
           test -f _site/index.html
+          test -f _site/folder.js
           test -f _site/vendor/office.js
           test -d _site/vendor/pdf
+          node --check _site/app.js
+          node --check _site/folder.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
